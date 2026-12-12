@@ -935,36 +935,49 @@ button {
   color: var(--muted);
 }
 
-.upvote {
+.vote {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   height: 36px;
-  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: #fff;
-  font-size: 14px;
-  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition:
-    border-color 160ms var(--ease),
-    color 160ms var(--ease),
-    background-color 160ms var(--ease);
 }
 
-.upvote:hover {
-  border-color: var(--accent);
+.vote__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.vote__btn:hover {
   color: var(--accent);
 }
 
-.upvote.is-voted {
-  border-color: var(--accent);
+.vote__btn.is-up {
   background: var(--accent);
   color: #fff;
+}
+
+.vote__btn.is-down {
+  background: var(--ink);
+  color: #fff;
+}
+
+.vote__score {
+  min-width: 36px;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 @media (max-width: 1000px) {

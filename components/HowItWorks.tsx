@@ -8,7 +8,7 @@ const steps = [
   },
   {
     title: "Get feedback",
-    body: "Students and faculty upvote, comment and ask how it works. Good questions make the write-up better.",
+    body: "Students and faculty like or dislike, comment and ask how it works. Good questions make the write-up better.",
     icon: (
       <path d="M5 6.5A1.5 1.5 0 016.5 5h11A1.5 1.5 0 0119 6.5v8a1.5 1.5 0 01-1.5 1.5H10l-4 3v-3h0.5A1.5 1.5 0 015 14.5z" />
     ),
