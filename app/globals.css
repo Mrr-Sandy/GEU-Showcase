@@ -1300,3 +1300,9 @@ button {
     width: 32px;
   }
 }
+
+a.tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

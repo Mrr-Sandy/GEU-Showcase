@@ -3,13 +3,17 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { LeaderboardTable } from "@/components/LeaderboardTable";
 import { projects } from "@/lib/projects";
+import { isDepartmentId } from "@/lib/departments";
 
 export const metadata: Metadata = {
   title: "Leaderboard · GEU Build Hub",
   description: "Student projects at Graphic Era ranked by likes minus dislikes.",
 };
 
-export default function LeaderboardPage() {
+export default async function LeaderboardPage({ searchParams }: { searchParams: Promise<{ dept?: string | string[] }> }) {
+  const { dept } = await searchParams;
+  const department = isDepartmentId(dept) ? dept : null;
+
   return (
     <>
       <Nav />
@@ -26,7 +30,7 @@ export default function LeaderboardPage() {
                 higher.
               </p>
             </div>
-            <LeaderboardTable projects={projects} />
+            <LeaderboardTable projects={projects} department={department} />
           </div>
         </section>
       </main>

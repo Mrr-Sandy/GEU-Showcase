@@ -10,3 +10,7 @@ export const departments: Department[] = [
 export const departmentById = Object.fromEntries(
   departments.map((d) => [d.id, d]),
 ) as Record<DepartmentId, Department>;
+
+export function isDepartmentId(value: unknown): value is DepartmentId {
+  return typeof value === "string" && value in departmentById;
+}
