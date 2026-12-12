@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { projects } from "@/lib/projects";
 import { departmentById, departments } from "@/lib/departments";
 import type { Project } from "@/lib/types";
 import { DepartmentTabs } from "./DepartmentTabs";
 import { Mockup } from "./mockups/Mockups";
-import { UpvoteButton } from "./UpvoteButton";
+import { VoteButtons } from "./VoteButtons";
 
 function ProjectCard({ project }: { project: Project }) {
   const dept = departmentById[project.department];
@@ -13,14 +14,18 @@ function ProjectCard({ project }: { project: Project }) {
         <Mockup kind={project.preview} title={`Preview of ${project.title}`} />
       </div>
       <div className="card__body">
-        <h3 className="card__title">{project.title}</h3>
+        <h3 className="card__title">
+          <Link href={`/projects/${project.id}`} className="card__link">
+            {project.title}
+          </Link>
+        </h3>
         <p className="card__summary">{project.summary}</p>
         <div className="card__meta">
           <div className="card__tags">
             <span className="tag">{dept.shortName}</span>
             <span className="card__course">{project.course}</span>
           </div>
-          <UpvoteButton projectId={project.id} projectTitle={project.title} count={project.votes.up} />
+          <VoteButtons projectId={project.id} projectTitle={project.title} votes={project.votes} />
         </div>
       </div>
     </article>
@@ -39,7 +44,7 @@ export function Projects() {
             What students are building right now
           </h2>
           <p className="section-sub">
-            Upvote the work you would want to use, learn from or join. The most upvoted projects each semester lead the leaderboard.
+            Like the work you would want to use, learn from or join, and dislike what misses the mark. Likes minus dislikes decide the leaderboard.
           </p>
         </div>
 

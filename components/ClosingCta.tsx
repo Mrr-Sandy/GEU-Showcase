@@ -7,10 +7,10 @@ export function ClosingCta() {
         </h2>
         <p className="cta__sub">Submitting takes about ten minutes. You need your GEU email and a few screenshots.</p>
         <div className="cta__actions">
-          <a href="#submit" className="btn btn--light btn--lg">
+          <a href="/#submit" className="btn btn--light btn--lg">
             Submit your project
           </a>
-          <a href="#explore" className="btn btn--outline-light btn--lg">
+          <a href="/#explore" className="btn btn--outline-light btn--lg">
             Explore projects
           </a>
         </div>

@@ -103,3 +103,7 @@ export const projects: Project[] = [
     votes: { up: 176, down: 6 },
   },
 ];
+
+export function getProject(id: string): Project | undefined {
+  return projects.find((p) => p.id === id);
+}

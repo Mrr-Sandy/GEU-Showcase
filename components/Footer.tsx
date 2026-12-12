@@ -16,17 +16,18 @@ export function Footer() {
           <div>
             <h2 className="footer__heading">Showcase</h2>
             <ul>
-              <li><a href="#explore">Explore projects</a></li>
-              <li><a href="#featured">Featured</a></li>
-              <li><a href="#submit">Submit your project</a></li>
+              <li><a href="/#explore">Explore projects</a></li>
+              <li><a href="/leaderboard">Leaderboard</a></li>
+              <li><a href="/#featured">Featured</a></li>
+              <li><a href="/#submit">Submit your project</a></li>
             </ul>
           </div>
           <div>
             <h2 className="footer__heading">University</h2>
             <ul>
               <li><a href="https://www.geu.ac.in" rel="noopener">geu.ac.in</a></li>
-              <li><a href="#how-it-works">How it works</a></li>
-              <li><a href="#about">About</a></li>
+              <li><a href="/#how-it-works">How it works</a></li>
+              <li><a href="/#about">About</a></li>
             </ul>
           </div>
         </nav>
