@@ -1209,3 +1209,94 @@ button {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------ Leaderboard */
+
+.page__section {
+  padding-top: calc(var(--nav-h) + clamp(48px, 7vw, 88px));
+}
+
+.board__wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.board th,
+.board td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.board tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.board thead th {
+  background: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.board__rank {
+  width: 64px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.board__project {
+  font-weight: 400;
+}
+
+.board__title {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.board__team {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.board th.board__num,
+.board td.board__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.board__score {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .board__dept,
+  .board__team {
+    display: none;
+  }
+
+  .board {
+    font-size: 14px;
+  }
+
+  .board th,
+  .board td {
+    padding: 12px 8px;
+  }
+
+  .board__rank {
+    width: 32px;
+  }
+}
