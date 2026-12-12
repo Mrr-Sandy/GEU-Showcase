@@ -22,6 +22,9 @@ export interface ProjectVotes {
   down: number;
 }
 
+/** One student's vote on a project: a like, a dislike, or nothing yet. */
+export type VoteChoice = "up" | "down" | null;
+
 export interface Project {
   id: string;
   title: string;
