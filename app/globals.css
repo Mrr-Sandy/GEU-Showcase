@@ -265,7 +265,8 @@ button {
   transition: color 150ms var(--ease);
 }
 
-.nav__links a:hover {
+.nav__links a:hover,
+.nav__links a[aria-current="page"] {
   color: var(--ink);
 }
 

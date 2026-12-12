@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 
+// Section links start with "/" so they also work from the leaderboard and project pages.
 const links = [
-  { href: "#explore", label: "Explore" },
-  { href: "#featured", label: "Featured" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#about", label: "About" },
+  { href: "/#explore", label: "Explore" },
+  { href: "/leaderboard", label: "Leaderboard" },
+  { href: "/#featured", label: "Featured" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#about", label: "About" },
 ];
 
 export function Nav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -33,23 +37,23 @@ export function Nav() {
   return (
     <header className={`nav${scrolled ? " nav--scrolled" : ""}`}>
       <div className="nav__inner container">
-        <a href="#top" className="nav__brand" aria-label="GEU Build Hub, back to top" onClick={close}>
+        <a href="/" className="nav__brand" aria-label="GEU Build Hub home" onClick={close}>
           <Logo />
         </a>
 
         <nav aria-label="Main" className="nav__links">
           {links.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}>
               {l.label}
             </a>
           ))}
         </nav>
 
         <div className="nav__actions">
-          <a href="#explore" className="btn btn--ghost btn--sm">
+          <a href="/#explore" className="btn btn--ghost btn--sm">
             Explore projects
           </a>
-          <a href="#submit" className="btn btn--primary btn--sm">
+          <a href="/#submit" className="btn btn--primary btn--sm">
             Submit your project
           </a>
         </div>
@@ -75,15 +79,15 @@ export function Nav() {
       <div id="mobile-menu" className="nav__mobile" hidden={!open}>
         <nav aria-label="Mobile" className="container">
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={close}>
+            <a key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} onClick={close}>
               {l.label}
             </a>
           ))}
           <div className="nav__mobile-actions">
-            <a href="#explore" className="btn btn--ghost" onClick={close}>
+            <a href="/#explore" className="btn btn--ghost" onClick={close}>
               Explore projects
             </a>
-            <a href="#submit" className="btn btn--primary" onClick={close}>
+            <a href="/#submit" className="btn btn--primary" onClick={close}>
               Submit your project
             </a>
           </div>
