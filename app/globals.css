@@ -1306,3 +1306,79 @@ a.tabs__tab {
   align-items: center;
   text-decoration: none;
 }
+
+/* --------------------------------------------------------- Project detail */
+
+.card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__link:hover {
+  color: var(--accent);
+}
+
+a.board__title {
+  text-decoration: none;
+}
+
+a.board__title:hover {
+  color: var(--accent);
+}
+
+.detail__head {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+.detail__back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.detail__back:hover {
+  text-decoration: underline;
+}
+
+.detail__preview {
+  aspect-ratio: 16 / 9;
+  max-width: 960px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.detail__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  max-width: 960px;
+  margin-top: 40px;
+}
+
+.detail__facts dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.detail__facts dd {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.detail__facts a {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .detail__facts {
+    grid-template-columns: 1fr;
+  }
+}

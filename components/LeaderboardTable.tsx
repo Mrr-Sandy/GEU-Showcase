@@ -49,7 +49,9 @@ export function LeaderboardTable({ projects, department = null }: { projects: Pr
               <tr key={p.id}>
                 <td className="board__rank">{i + 1}</td>
                 <th scope="row" className="board__project">
-                  <span className="board__title">{p.title}</span>
+                  <Link href={`/projects/${p.id}`} className="board__title">
+                    {p.title}
+                  </Link>
                   <span className="board__team">{p.team.join(", ")}</span>
                 </th>
                 <td className="board__dept">

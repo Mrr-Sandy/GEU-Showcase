@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { projects } from "@/lib/projects";
 import { departmentById, departments } from "@/lib/departments";
 import type { Project } from "@/lib/types";
@@ -13,7 +14,11 @@ function ProjectCard({ project }: { project: Project }) {
         <Mockup kind={project.preview} title={`Preview of ${project.title}`} />
       </div>
       <div className="card__body">
-        <h3 className="card__title">{project.title}</h3>
+        <h3 className="card__title">
+          <Link href={`/projects/${project.id}`} className="card__link">
+            {project.title}
+          </Link>
+        </h3>
         <p className="card__summary">{project.summary}</p>
         <div className="card__meta">
           <div className="card__tags">
